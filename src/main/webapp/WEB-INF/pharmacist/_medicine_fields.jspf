@@ -1,0 +1,50 @@
+<div class="form-grid" style="display:grid; grid-template-columns: repeat(2, minmax(240px, 1fr)); gap:12px;">
+    <div>
+        <label>Name</label>
+        <input type="text" name="medicine.name" value="<s:property value='medicine.name'/>" required class="form-control"/>
+    </div>
+    <div>
+        <label>Manufacturer</label>
+        <input type="text" name="medicine.manufacturer" value="<s:property value='medicine.manufacturer'/>" class="form-control"/>
+    </div>
+    <div style="grid-column: 1 / span 2;">
+        <label>Description</label>
+        <textarea name="medicine.description" class="form-control" rows="3"><s:property value='medicine.description'/></textarea>
+    </div>
+    <div>
+        <label>Batch Number</label>
+        <input type="text" name="medicine.batchNumber" value="<s:property value='medicine.batchNumber'/>" class="form-control"/>
+    </div>
+    <div>
+        <label>Category</label>
+        <s:select
+                name="medicine.categoryId"
+                list="categories"
+                listKey="id"
+                listValue="name"
+                value="%{medicine.categoryId}"
+                headerKey=""
+                headerValue="-- Select Category --"
+                cssClass="form-control"/>
+    </div>
+    <div>
+        <label>Purchase Price</label>
+        <input type="number" step="0.01" name="medicine.purchasePrice" value="<s:property value='medicine.purchasePrice'/>" class="form-control"/>
+    </div>
+    <div>
+        <label>Selling Price</label>
+        <input type="number" step="0.01" name="medicine.sellingPrice" value="<s:property value='medicine.sellingPrice'/>" class="form-control"/>
+    </div>
+    <div>
+        <label>Quantity</label>
+        <input type="number" name="medicine.quantity" value="<s:property value='medicine.quantity'/>" class="form-control"/>
+    </div>
+    <div>
+        <label>Threshold</label>
+        <input type="number" name="medicine.threshold" value="<s:property value='medicine.threshold'/>" class="form-control"/>
+    </div>
+    <div>
+        <label>Expiry Date</label>
+        <input type="date" name="medicine.expiryDate" value="<s:date name='medicine.expiryDate' format='yyyy-MM-dd'/>" class="form-control"/>
+    </div>
+</div>

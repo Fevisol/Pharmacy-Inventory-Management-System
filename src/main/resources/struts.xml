@@ -1,0 +1,139 @@
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+        "http://struts.apache.org/dtds/struts-2.5.dtd">
+<struts>
+    <constant name="struts.devMode" value="true"/>
+    <constant name="struts.ui.theme" value="simple"/>
+
+    <!-- Enable form param name="method:login" to call LoginAction.login() -->
+    <constant name="struts.mapper.action.prefix.enabled" value="true"/>
+    <!-- (Optional but fine to keep; enables /action!method style too) -->
+    <constant name="struts.enable.DynamicMethodInvocation" value="true"/>
+
+    <!-- Base: login + logout -->
+    <package name="base" namespace="/" extends="struts-default">
+        <global-results>
+            <result name="error">/error/500.jsp</result>
+        </global-results>
+
+        <!-- GET /login shows form; POST /login with method:login hits login() -->
+        <action name="login" class="com.pharmacy.action.LoginAction">
+            <result name="input">/login.jsp</result>
+            <result name="admin" type="redirectAction">/admin/dashboard</result>
+            <result name="pharmacist" type="redirectAction">/pharmacist/dashboard</result>
+            <allowed-methods>execute,login</allowed-methods>
+        </action>
+
+        <!-- method-style URL: /login!login (also supported) -->
+        <action name="login!*" method="{1}" class="com.pharmacy.action.LoginAction">
+            <result name="input">/login.jsp</result>
+            <result name="admin" type="redirectAction">/admin/dashboard</result>
+            <result name="pharmacist" type="redirectAction">/pharmacist/dashboard</result>
+            <allowed-methods>execute,login</allowed-methods>
+        </action>
+
+        <!-- logout clears session and returns to login -->
+        <action name="logout" class="com.pharmacy.action.LoginAction" method="logout">
+            <result name="success" type="redirectAction">/login</result>
+            <result name="error">/error/500.jsp</result>
+        </action>
+    </package>
+
+    <!-- Admin area -->
+    <package name="admin" namespace="/admin" extends="struts-default">
+        <action name="dashboard">
+            <result>/WEB-INF/admin/dashboard.jsp</result>
+        </action>
+    </package>
+
+    <!-- Pharmacist area -->
+    <package name="pharmacist" namespace="/pharmacist" extends="struts-default">
+        <action name="dashboard">
+            <result>/WEB-INF/pharmacist/dashboard.jsp</result>
+        </action>
+
+        <!-- List medicines -->
+        <action name="medicines" class="com.pharmacy.action.PharmacistAction" method="medicines">
+            <result name="success">/WEB-INF/pharmacist/medicines.jsp</result>
+            <result name="error">/error/500.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <!-- Show add form -->
+        <action name="addMedicine" class="com.pharmacy.action.PharmacistAction" method="addMedicine">
+            <result name="success">/WEB-INF/pharmacist/medicine_form.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <!-- Save new medicine -->
+        <action name="saveMedicine" class="com.pharmacy.action.PharmacistAction" method="saveMedicine">
+            <result name="success" type="redirectAction">medicines</result>
+            <result name="input">/WEB-INF/pharmacist/medicine_form.jsp</result>
+            <result name="error">/WEB-INF/pharmacist/medicine_form.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <!-- Show edit form -->
+        <action name="editMedicine" class="com.pharmacy.action.PharmacistAction" method="editMedicine">
+            <result name="success">/WEB-INF/pharmacist/medicine_form.jsp</result>
+            <result name="error">/WEB-INF/pharmacist/medicines.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <!-- Update existing -->
+        <action name="updateMedicine" class="com.pharmacy.action.PharmacistAction" method="updateMedicine">
+            <result name="success" type="redirectAction">medicines</result>
+            <result name="input">/WEB-INF/pharmacist/medicine_form.jsp</result>
+            <result name="error">/WEB-INF/pharmacist/medicine_form.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <!-- Delete -->
+        <action name="deleteMedicine" class="com.pharmacy.action.PharmacistAction" method="deleteMedicine">
+            <result name="success" type="redirectAction">medicines</result>
+            <result name="error" type="redirectAction">medicines</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <!-- Restock (inline form from table) -->
+        <action name="restock" class="com.pharmacy.action.PharmacistAction" method="restock">
+            <result name="success" type="redirectAction">medicines</result>
+            <result name="input"   type="redirectAction">medicines</result>
+            <result name="error"   type="redirectAction">medicines</result>
+            <result name="login"   type="redirectAction">/login</result>
+        </action>
+
+        <!-- Low stock page -->
+        <action name="stock" class="com.pharmacy.action.PharmacistAction" method="stock">
+            <result name="success">/WEB-INF/pharmacist/stock.jsp</result>
+            <result name="error">/error/500.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <!-- Simple stubs kept (used by your JSP links) -->
+        <action name="sales" class="com.pharmacy.action.PharmacistAction" method="sales">
+            <result name="success">/WEB-INF/pharmacist/sales.jsp</result>
+            <result name="error">/error/500.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <action name="profile" class="com.pharmacy.action.PharmacistAction" method="profile">
+            <result name="success">/WEB-INF/pharmacist/profile.jsp</result>
+            <result name="error">/error/500.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+
+        <action name="upload" class="com.pharmacy.action.PharmacistAction" method="upload">
+            <result name="success">/WEB-INF/pharmacist/upload.jsp</result>
+            <result name="input">/WEB-INF/pharmacist/upload.jsp</result>
+            <result name="error">/error/500.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+        <action name="uploadDocument" class="com.pharmacy.action.PharmacistAction" method="uploadDocument">
+            <result name="success" type="redirectAction">upload</result>
+            <result name="input">/WEB-INF/pharmacist/upload.jsp</result>
+            <result name="error">/error/500.jsp</result>
+            <result name="login" type="redirectAction">/login</result>
+        </action>
+    </package>
+</struts>
